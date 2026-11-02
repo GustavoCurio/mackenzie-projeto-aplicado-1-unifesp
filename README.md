@@ -1,6 +1,6 @@
 # Etapa 2 — Proposta analítica e análise exploratória
 
-**Autor:** Gustavo Curio Kolbe — RA 10750739. Trabalho individual.
+**Autor:** Gustavo Curio Kolbe. Trabalho individual.
 
 **Repositório:** https://github.com/GustavoCurio/mackenzie-projeto-aplicado-1-unifesp
 
@@ -44,7 +44,7 @@ python scripts/analise_exploratoria.py
 
 As tabelas são gravadas em `output/analise` e os seis gráficos em `output/graficos`. O arquivo `dados/metadados_coleta.json` registra a origem e as informações da coleta.
 
-Os códigos contêm comentários sobre os filtros e os cálculos. O [guia dos scripts](scripts/Como%20estudar%20os%20scripts.md) descreve a sequência da análise e os principais comandos utilizados.
+Os códigos contêm comentários sobre os filtros e os cálculos.
 
 Para uma nova coleta opcional:
 
@@ -72,7 +72,7 @@ As categorias têm quantidades diferentes de contratos, o que limita algumas com
 
 | Pasta ou arquivo | Conteúdo |
 | --- | --- |
-| `scripts/` | Códigos de coleta e análise exploratória e guia de leitura. |
+| `scripts/` | Códigos de coleta e análise exploratória. |
 | `dados/` | Base CSV e metadados da coleta. |
 | `output/analise/` | Tabelas e resumo dos cálculos. |
 | `output/graficos/` | Gráficos da análise exploratória. |
