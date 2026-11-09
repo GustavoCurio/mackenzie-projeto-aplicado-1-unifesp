@@ -1,0 +1,20 @@
+﻿Variavel;Tipo;Registros;Preenchidos;Ausentes;Distintos;Minimo;Maximo;Mais_frequente;Frequencia_moda
+ID_PNCP;Identificador;615;615;0;615;;;60453032000174-2-000186/2024;1
+Numero_Contrato;Identificador;615;615;0;603;;;00130;2
+Ano_Contrato;Numérica discreta;615;615;0;3;2023;2025;;
+CNPJ_Orgao;Identificador;615;615;0;1;;;60453032000174;615
+Orgao;Categórica;615;615;0;1;;;UNIVERSIDADE FEDERAL DE SAO PAULO;615
+Unidade;Categórica;615;615;0;2;;;MEC-UNIVERSIDADE FEDERAL DE SAO PAULO/SP;610
+Categoria;Categórica;615;615;0;8;;;Serviços;301
+Tipo_Instrumento;Categórica;615;615;0;3;;;Empenho;423
+Receita;Booleana;615;615;0;2;;;False;609
+Tipo_Pessoa_Fornecedor;Categórica;615;615;0;3;;;PJ;608
+ID_Fornecedor;Identificador;615;615;0;310;;;07437996000146;88
+Fornecedor;Categórica;615;615;0;311;;;FUNDACAO DE APOIO A UNIVERSIDADE FEDERAL DE SAO PAULO;88
+Valor_Inicial;Numérica monetária;615;615;0;572;0.0;42501415.4;;
+Valor_Global;Numérica monetária;615;615;0;572;0.0;42501415.4;;
+Data_Assinatura;Data;615;615;0;224;2023-12-11T00:00:00;2026-01-05T00:00:00;;
+Data_Publicacao;Data e hora;615;615;0;613;2025-01-03T11:35:00;2025-12-31T09:22:21;;
+Data_Vigencia_Inicio;Data;615;615;0;219;2023-12-11T00:00:00;2026-02-01T00:00:00;;
+Data_Vigencia_Fim;Data;615;615;0;163;2024-12-31T00:00:00;2031-02-16T00:00:00;;
+Numero_Retificacoes;Numérica discreta;615;615;0;5;0;4;;

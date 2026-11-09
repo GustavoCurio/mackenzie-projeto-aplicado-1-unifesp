@@ -283,7 +283,72 @@ for nome_arquivo, tabela in tabelas_para_salvar.items():
 
 (pasta_tabelas / 'resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
 
-# 8. Gráficos. As escalas e o tamanho da amostra ficam explícitos para
+# 8. Perfil de todas as variáveis de entrada
+# Identificadores continuam como texto. Ano e retificações são números
+# discretos; suas estatísticas descrevem o cadastro, não valores financeiros.
+tipos = {
+    'ID_PNCP': 'Identificador', 'Numero_Contrato': 'Identificador',
+    'Ano_Contrato': 'Numérica discreta', 'CNPJ_Orgao': 'Identificador',
+    'Orgao': 'Categórica', 'Unidade': 'Categórica', 'Categoria': 'Categórica',
+    'Tipo_Instrumento': 'Categórica', 'Receita': 'Booleana',
+    'Tipo_Pessoa_Fornecedor': 'Categórica', 'ID_Fornecedor': 'Identificador',
+    'Fornecedor': 'Categórica', 'Valor_Inicial': 'Numérica monetária',
+    'Valor_Global': 'Numérica monetária', 'Data_Assinatura': 'Data',
+    'Data_Publicacao': 'Data e hora', 'Data_Vigencia_Inicio': 'Data',
+    'Data_Vigencia_Fim': 'Data', 'Numero_Retificacoes': 'Numérica discreta',
+}
+linhas_perfil = []
+linhas_numericas = []
+linhas_frequencias = []
+for nome in tipos:
+    coluna = dados[nome]
+    linha = {}
+    linha['Variavel'] = nome
+    linha['Tipo'] = tipos[nome]
+    linha['Registros'] = len(dados)
+    linha['Preenchidos'] = int(coluna.notna().sum())
+    linha['Ausentes'] = int(coluna.isna().sum())
+    linha['Distintos'] = int(coluna.nunique())
+    linha['Minimo'] = ''
+    linha['Maximo'] = ''
+    linha['Mais_frequente'] = ''
+    linha['Frequencia_moda'] = ''
+    if tipos[nome].startswith('Numérica'):
+        linha['Minimo'] = coluna.min()
+        linha['Maximo'] = coluna.max()
+        medida = calcular_estatisticas(coluna)
+        linhas_numericas.append({
+            'Variavel': nome, 'Registros': medida['count'],
+            'Media': medida['mean'], 'Mediana': medida['50%'],
+            'Minimo': medida['min'], 'Maximo': medida['max'],
+            'Variancia': medida['variancia'], 'Desvio': medida['std'],
+            'Q1': medida['25%'], 'Q3': medida['75%'],
+            'Outliers_IQR': int(((coluna < medida['25%'] - 1.5 * (medida['75%'] - medida['25%'])) | (coluna > medida['75%'] + 1.5 * (medida['75%'] - medida['25%']))).sum()),
+        })
+    elif tipos[nome].startswith('Data'):
+        linha['Minimo'] = coluna.min().isoformat()
+        linha['Maximo'] = coluna.max().isoformat()
+    else:
+        contagens = coluna.value_counts()
+        linha['Mais_frequente'] = str(contagens.index[0])
+        linha['Frequencia_moda'] = int(contagens.iloc[0])
+        if tipos[nome] in ['Categórica', 'Booleana']:
+            for valor, quantidade in contagens.items():
+                linhas_frequencias.append({
+                    'Variavel': nome, 'Valor': str(valor),
+                    'Quantidade': int(quantidade),
+                    'Percentual': quantidade / len(dados) * 100,
+                })
+    linhas_perfil.append(linha)
+perfil_variaveis = pd.DataFrame(linhas_perfil)
+perfil_variaveis.to_csv(pasta_tabelas / 'perfil_variaveis_entrada.csv', sep=';', index=False, encoding='utf-8-sig')
+estatisticas_entrada = pd.DataFrame(linhas_numericas)
+estatisticas_entrada.to_csv(pasta_tabelas / 'estatisticas_numericas_entrada.csv', sep=';', index=False, encoding='utf-8-sig')
+pd.DataFrame(linhas_frequencias).to_csv(pasta_tabelas / 'frequencias_categoricas_entrada.csv', sep=';', index=False, encoding='utf-8-sig')
+print(perfil_variaveis[['Variavel', 'Tipo', 'Preenchidos', 'Ausentes', 'Distintos']].to_string(index=False))
+print(estatisticas_entrada.to_string(index=False))
+
+# 9. Gráficos. As escalas e o tamanho da amostra ficam explícitos para
 # evitar comparar visualmente grandezas diferentes ou esconder exceções.
 sns.set_theme(style='whitegrid', font_scale=1.05)
 
