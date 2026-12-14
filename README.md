@@ -1,69 +1,74 @@
 # Contratos da Unifesp publicados no PNCP em 2025
 
-Projeto Aplicado I de Ciência de Dados, Universidade Presbiteriana Mackenzie.  
-**Autor:** Gustavo Curio Kolbe. Trabalho individual.
+Projeto Aplicado I do curso de Ciência de Dados da Universidade Presbiteriana Mackenzie.
 
-**Acesse:** [Notebook da análise](notebooks/analise_exploratoria_unifesp.ipynb) · [Relatório em PDF](Storytelling%20e%20AED.pdf)
+**Autor** — Gustavo Curio Kolbe. Trabalho individual.
 
-## Objetivo
+## Sumário
 
-Analisar os valores globais, as vigências e os intervalos entre assinatura e publicação dos contratos da Unifesp. A Etapa 3 reúne a análise exploratória revisada e um roteiro para a apresentação dos resultados. Os indicadores servem de base para a proposta de um painel de consulta e conferência do cadastro.
+- [Entrega final](#entrega-final)
+- [Objetivo e dados](#objetivo-e-dados)
+- [Arquivos](#arquivos)
+- [Reprodução da análise](#reprodução-da-análise)
+- [Resultados e limitações](#resultados-e-limitações)
+- [Fontes](#fontes)
 
-## Dados
+## Entrega final
 
-A coleta de 5 de outubro de 2026 no Portal Nacional de Contratações Públicas (PNCP) reuniu 615 registros com publicação em 2025, distribuídos em 19 colunas. A Etapa 3 usa o mesmo CSV da Etapa 2. O recorte principal inclui 183 contratos iniciais de despesa; empenhos, termos de adesão e contratos de receita permanecem na base original, mas ficam fora desse recorte. No CSV distribuído, os identificadores de fornecedores pessoa física foram substituídos por códigos.
+- [Relatório final da Etapa 4](docs/Etapa_4_Relatorio_Final.pdf)
+- [Apresentação no YouTube](https://youtu.be/GMc5Ud-KTjQ)
+- [Slides da apresentação](docs/Etapa_4_Apresentacao.pptx)
 
-## Etapas da análise
+## Objetivo e dados
 
-1. Conferir os campos e converter valores e datas.
-2. Selecionar os contratos iniciais de despesa.
-3. Calcular a vigência e o intervalo entre assinatura e publicação em dias corridos.
-4. Resumir as distribuições, comparar categorias e avaliar valores atípicos e correlações.
-5. Gerar as tabelas e os seis gráficos apresentados no relatório.
+Descrever os valores globais, as vigências e os intervalos entre assinatura e publicação dos contratos da Unifesp. A análise fundamenta uma proposta de painel descritivo para consulta e conferência do cadastro.
+
+A coleta na API do Portal Nacional de Contratações Públicas (PNCP), em 5 de outubro de 2026, retornou 615 registros de publicações de 2025. O CSV contém 19 colunas. A análise usa 183 contratos iniciais de despesa. Empenhos, termos de adesão e contratos iniciais de receita permanecem na base de entrada. Nomes e documentos de fornecedores pessoa física foram substituídos por códigos.
 
 ## Arquivos
 
 | Caminho | Conteúdo |
 | --- | --- |
-| [Notebook](notebooks/analise_exploratoria_unifesp.ipynb) | Análise em Python com resultados e gráficos incorporados. |
-| [Relatório em PDF](Storytelling%20e%20AED.pdf) | Contexto, análise exploratória, gráficos e roteiro de apresentação. |
-| [Esboço do storytelling](docs/Esboco_do_storytelling.md) | Sequência da apresentação e apoio visual. |
-| [Base e metadados](dados/) | CSV usado na análise e registro da coleta. |
-| [Script de análise](scripts/analise_exploratoria.py) | Gera as tabelas e os gráficos. |
-| [Script de coleta](scripts/coletar_dados_pncp.py) | Consulta opcional à API do PNCP. |
-| [Tabelas](output/analise/) e [gráficos](output/graficos/) | Resultados da análise. |
-| [Dependências](requirements.txt) | Bibliotecas usadas no projeto. |
+| [Notebook Jupyter](notebooks/analise_exploratoria_unifesp.ipynb) | Análise em Python com saídas e seis gráficos incorporados. |
+| [Script de análise](scripts/analise_exploratoria.py) | Leitura, tratamento, cálculos e exportação dos resultados. |
+| [Script de coleta](scripts/coletar_dados_pncp.py) | Consulta opcional à API pública do PNCP. |
+| [Dados](dados/) | CSV de entrada e metadados da coleta. |
+| [Tabelas e resumo](output/analise/) | Perfil das variáveis, estatísticas, frequências e ocorrências de qualidade. |
+| [Gráficos da AED](output/graficos/) | Seis figuras usadas no relatório e na apresentação. |
+| [Relatório da Etapa 3](Storytelling%20e%20AED.pdf) | Análise revisada e esboço do storytelling. |
+| [Esboço do storytelling](docs/Esboco_do_storytelling.md) | Versão da narrativa preparada na Etapa 3. |
+| [Dependências](requirements.txt) | Bibliotecas para executar a análise. |
 
-## Execução
+## Reprodução da análise
 
-Na raiz do repositório, com Python 3.11 ou superior:
+Com Python 3.12, execute os comandos na raiz do repositório.
 
 ```console
 python -m pip install -r requirements.txt
 python -m jupyter lab
 ```
 
-Abra o [notebook](notebooks/analise_exploratoria_unifesp.ipynb), selecione o ambiente Python em que instalou as dependências e execute as células na ordem. Se preferir gerar as saídas sem abrir o Jupyter, execute:
+Abra o [notebook](notebooks/analise_exploratoria_unifesp.ipynb), selecione o kernel do ambiente em que as dependências foram instaladas e execute as células na ordem.
+
+Para gerar as tabelas e os gráficos pelo script, execute:
 
 ```console
 python scripts/analise_exploratoria.py
 ```
 
-As tabelas ficam em `output/analise/` e os gráficos em `output/graficos/`. Use o CSV que acompanha o projeto para reproduzir os números do relatório. Não é preciso executar o coletor; uma nova consulta à API pode trazer registros atualizados e alterar os resultados.
+A reprodução usa o CSV distribuído. O SHA-256 nos metadados corresponde ao arquivo UTF-8 com BOM e quebras de linha do Windows (CRLF). O Git pode converter essas quebras para LF, o que muda o hash sem alterar os registros. Uma nova consulta ao PNCP pode mudar os resultados por causa de atualizações do cadastro.
 
 ## Resultados e limitações
 
-- Valor global mediano de R$ 186.000,00 e média de R$ 1.064.308,99 nos 183 contratos.
-- Vigência mediana de 365 dias.
-- Intervalo mediano de dois dias entre assinatura e publicação. Dos 177 intervalos válidos, 154 foram de até sete dias (87,0%). Os seis intervalos negativos ficaram fora apenas desse indicador.
-- Os contratos de serviços representam 149 dos 183 contratos analisados.
-- Os cinco maiores fornecedores concentram 87,09% dos valores globais cadastrados.
-- Correlação entre valor e vigência: Pearson de 0,208 e Spearman de 0,295, em 183 pares.
+- A mediana do valor global é de R$ 186.000,00 e a da vigência cadastrada é de 365 dias, em 183 contratos.
+- A mediana entre assinatura e publicação é de dois dias. Dos 177 intervalos válidos, 154 (87,0%) são de até sete dias. Seis intervalos negativos ficam fora apenas desse indicador.
+- A categoria Serviços reúne 149 dos 183 contratos. Os cinco maiores fornecedores concentram 87,09% da soma dos valores globais cadastrados.
+- A associação entre valor e vigência é positiva e modesta. Pearson é 0,208 e Spearman é 0,295, em 183 pares.
 
-Valores globais cadastrados não equivalem a pagamentos realizados. O ano de publicação não é necessariamente o ano de assinatura, e o intervalo entre as duas datas não mede toda a tramitação interna. As categorias têm tamanhos diferentes; valores atípicos e correlações não demonstram irregularidade nem causalidade. O painel é uma proposta acadêmica, sem implantação na Unifesp.
+Os valores globais cadastrados podem refletir retificações posteriores e não representam pagamentos efetuados em 2025. As comparações descrevem o recorte e dependem do tamanho e da composição das categorias. O painel segue como proposta acadêmica, sem implantação ou validação institucional.
 
 ## Fontes
 
-- [Dados abertos do PNCP](https://www.gov.br/pncp/pt-br/acesso-a-informacao/copy_of_dados-abertos)
-- [Transparência da Unifesp](https://unifesp.br/reitoria/transparencia/)
-- [Consultas, origem dos campos e limites da base](docs/Fontes_e_Coleta.md)
+- [PNCP — dados abertos](https://www.gov.br/pncp/pt-br/acesso-a-informacao/copy_of_dados-abertos)
+- [Unifesp — transparência](https://unifesp.br/reitoria/transparencia/)
+- [Fontes e processo de coleta](docs/Fontes_e_Coleta.md)
